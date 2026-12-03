@@ -45,3 +45,22 @@ Email/password registration and login use the PHP API and store password hashes
 in MySQL. The API returns a signed JWT, which the app keeps for subsequent API
 requests. Configure the PHP server's `JWT_SECRET` environment variable with a
 long random value before exposing it publicly.
+
+## Deploy the web dashboard
+
+The `Deploy Flutter web to GitHub Pages` workflow builds and publishes the web
+app when changes are pushed to `main` (or when started manually). Before the
+first run:
+
+1. Deploy the PHP API to a public HTTPS server.
+2. In the GitHub repository, add an Actions variable named `API_URL` under
+   **Settings → Secrets and variables → Actions → Variables**. Set it to the
+   API base URL, such as `https://example.com/corn-farm/api` (without a trailing
+   slash). This URL is included in the public web build, so it must not contain
+   credentials or secrets.
+3. Under **Settings → Pages**, set the build and deployment source to **GitHub
+   Actions**.
+4. Push to `main` or run the workflow from the **Actions** tab.
+
+The project site is published at `https://<owner>.github.io/<repository>/`.
+Configure the PHP API's CORS policy to allow that origin.
