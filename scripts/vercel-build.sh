@@ -20,6 +20,7 @@ if [[ ! -x "${FLUTTER_SDK_DIR}/bin/flutter" ]]; then
 fi
 
 export PATH="${FLUTTER_SDK_DIR}/bin:${PATH}"
+git config --global --add safe.directory "${FLUTTER_SDK_DIR}"
 flutter config --no-analytics
 flutter pub get
 flutter build web --release --base-href / --dart-define="API_URL=${API_URL}"
